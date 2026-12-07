@@ -70,6 +70,14 @@ footer a{color:var(--accent-strong);font-weight:700;text-decoration:none}
   .sort select{flex:1}
   .brand small{display:none}
 }
+@media(max-width:560px){
+  .bar-in{gap:8px}
+  .brand{gap:8px}
+  .mark{width:32px;height:32px;border-radius:10px;font-size:.75rem}
+  .brand b{font-size:.88rem;white-space:nowrap}
+  .demo-tag{font-size:.62rem;padding:2px 7px;letter-spacing:.06em}
+  .back{padding:7px 10px;font-size:.8rem}
+}
 </style>
 </head>
 <body>
@@ -93,7 +101,7 @@ footer a{color:var(--accent-strong);font-weight:700;text-decoration:none}
 
   <div class="banner" role="note">
     <span aria-hidden="true">&#9432;</span>
-    <span><b>Sample page.</b> These are sample products with sample prices, not live Amazon prices or stock. The buttons open an Amazon search for the product. Live prices need an Amazon Associates (Affiliate) API account.</span>
+    <span><b>Demo page.</b> The products and prices here are samples, not live Amazon prices or stock, and the links open a product search on Amazon Egypt (amazon.eg). Live prices need an Amazon Associates API account.</span>
   </div>
 
   <div class="tools">
@@ -111,7 +119,7 @@ footer a{color:var(--accent-strong);font-weight:700;text-decoration:none}
 </main>
 
 <footer>
-  <div class="wrap">Sample deals page built by <a href="https://ahmedalaa-it.github.io/">Ahmed Alaa El-Din</a>. Amazon is a trademark of Amazon.com, Inc. This page is not affiliated with Amazon.</div>
+  <div class="wrap">Sample deals page built by <a href="https://ahmedalaa-it.github.io/">Ahmed Alaa El-Din</a>. As an Amazon Associate, Ahmed Alaa El-Din earns from qualifying purchases. Amazon and Amazon.eg are trademarks of Amazon.com, Inc. or its affiliates.</div>
 </footer>
 
 <script>
@@ -143,7 +151,7 @@ footer a{color:var(--accent-strong);font-weight:700;text-decoration:none}
   function svg(icon){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[icon] + '</svg>'; }
   function usd(n){ return '$' + n.toFixed(2); }
   function off(d){ return Math.round((1 - d.now / d.was) * 100); }
-  function amazon(d){ return 'https://www.amazon.com/s?k=' + encodeURIComponent(d.name); }
+  function amazon(d){ return 'https://www.amazon.eg/s?k=' + encodeURIComponent(d.name) + '&tag=ab003laa-21'; }
 
   var cats = ['All'];
   DEALS.forEach(function(d){ if (cats.indexOf(d.cat) < 0) cats.push(d.cat); });
