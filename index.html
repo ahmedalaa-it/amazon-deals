@@ -101,7 +101,7 @@ footer a{color:var(--accent-strong);font-weight:700;text-decoration:none}
 
   <div class="banner" role="note">
     <span aria-hidden="true">&#9432;</span>
-    <span><b>Demo page.</b> The products and prices here are samples, not live Amazon prices or stock, and the links open a product search on Amazon Egypt (amazon.eg). Live prices need an Amazon Associates API account.</span>
+    <span><b>Demo page.</b> The products and prices here are samples, not live Amazon prices or stock, and the buttons open a product search on Amazon Egypt (amazon.eg).</span>
   </div>
 
   <div class="tools">
@@ -119,7 +119,7 @@ footer a{color:var(--accent-strong);font-weight:700;text-decoration:none}
 </main>
 
 <footer>
-  <div class="wrap">Sample deals page built by <a href="https://ahmedalaa-it.github.io/">Ahmed Alaa El-Din</a>. As an Amazon Associate, Ahmed Alaa El-Din earns from qualifying purchases. Amazon and Amazon.eg are trademarks of Amazon.com, Inc. or its affiliates.</div>
+  <div class="wrap">Sample deals page built by <a href="https://ahmedalaa-it.github.io/">Ahmed Alaa El-Din</a>. Amazon and Amazon.eg are trademarks of Amazon.com, Inc. or its affiliates. This page is not affiliated with Amazon.</div>
 </footer>
 
 <script>
@@ -151,7 +151,7 @@ footer a{color:var(--accent-strong);font-weight:700;text-decoration:none}
   function svg(icon){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[icon] + '</svg>'; }
   function usd(n){ return '$' + n.toFixed(2); }
   function off(d){ return Math.round((1 - d.now / d.was) * 100); }
-  function amazon(d){ return 'https://www.amazon.eg/s?k=' + encodeURIComponent(d.name) + '&tag=ab003laa-21'; }
+  function amazon(d){ return 'https://www.amazon.eg/s?k=' + encodeURIComponent(d.name); }
 
   var cats = ['All'];
   DEALS.forEach(function(d){ if (cats.indexOf(d.cat) < 0) cats.push(d.cat); });
