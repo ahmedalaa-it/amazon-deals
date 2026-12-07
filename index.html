@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Amazon Deals | Sample Page</title>
+<meta name="description" content="A sample deals page: big discounts, old and new price, and a link to Amazon for each product. Demo data, not live Amazon prices.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#fcfcfb;--surface:#fff;--surface-2:#f5f7f7;--ink:#0c1522;--body:#3a4757;--muted:#6b7787;
+  --line:#e5e9ee;--accent:#0d7a72;--accent-strong:#0a5f59;--accent-soft:#ecf6f4;--on-accent:#fff;
+  --deal:#c2410c;--deal-soft:#fff3ea;
+  --shadow:0 1px 2px rgba(12,21,34,.05),0 14px 34px rgba(12,21,34,.07);--wrap:1160px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.bar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
+.mark{width:38px;height:38px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.brand b{color:var(--ink);font-size:1.02rem;line-height:1.2;display:block}
+.brand small{color:var(--muted);font-size:.76rem;line-height:1.2;display:block}
+.demo-tag{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--deal);background:var(--deal-soft);border:1px solid #f6d5bd;border-radius:999px;padding:3px 9px}
+.back{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:8px 13px;text-decoration:none;font-weight:700;font-size:.86rem;white-space:nowrap}
+.back:hover{border-color:var(--accent);color:var(--accent-strong)}
+.hero{padding-block:clamp(20px,3.6vw,34px) 6px}
+.hero h1{margin:0 0 8px;color:var(--ink);font-size:clamp(1.5rem,3.4vw,2.15rem);line-height:1.25;letter-spacing:-.01em}
+.hero p{margin:0;max-width:62ch;color:var(--muted);font-size:.95rem}
+.banner{display:flex;gap:10px;align-items:flex-start;margin-block:18px 0;padding:12px 14px;border:1px solid #f6d5bd;background:var(--deal-soft);border-radius:13px;color:#8a3b0e;font-size:.88rem;line-height:1.55}
+.banner b{color:#7a3309}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block:18px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--body);border-radius:999px;padding:7px 14px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.chip:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.chip.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.sort{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.sort select{font:inherit;font-size:.86rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding-block-end:34px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(12,21,34,.06),0 18px 38px rgba(12,21,34,.1)}
+.thumb{position:relative;aspect-ratio:4/3;display:grid;place-items:center;color:#fff}
+.thumb svg{width:54px;height:54px;opacity:.95}
+.off{position:absolute;top:10px;left:10px;background:#c2410c;color:#fff;font-weight:800;font-size:.86rem;letter-spacing:.01em;border-radius:9px;padding:3px 9px;box-shadow:0 4px 12px rgba(120,45,10,.35)}
+.cat{position:absolute;bottom:10px;left:10px;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.36);border-radius:999px;padding:2px 8px;backdrop-filter:blur(4px)}
+.card-in{padding:13px 14px 15px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h2{margin:0;color:var(--ink);font-size:.96rem;font-weight:800;line-height:1.35;min-height:2.6em}
+.prices{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.new{color:var(--deal);font-weight:800;font-size:1.12rem}
+.old{color:var(--muted);text-decoration:line-through;font-size:.84rem}
+.save{color:var(--muted);font-size:.76rem}
+.buy{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;border-radius:11px;padding:9px 12px;font-weight:700;font-size:.85rem;transition:background .18s}
+.buy:hover{background:#132133}
+footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--accent-strong);font-weight:700;text-decoration:none}
+@media(max-width:720px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .thumb svg{width:40px;height:40px}
+  .card-in{padding:10px 11px 12px;gap:7px}
+  .card h2{font-size:.84rem;min-height:2.4em}
+  .new{font-size:1rem}
+  .old,.save{font-size:.74rem}
+  .buy{padding:8px;font-size:.78rem}
+  .sort{margin-inline-start:0;width:100%}
+  .sort select{flex:1}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="./">
+      <span class="mark">AD</span>
+      <span><b>Amazon Deals</b><small>Sample page by Ahmed Alaa El-Din</small></span>
+    </a>
+    <span class="demo-tag">Demo</span>
+    <a class="back" href="https://ahmedalaa-it.github.io/">Portfolio</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Big discounts, one clean list</h1>
+    <p>Each card shows the product, how much is off, the old price crossed out and the new price, with a button that opens Amazon.</p>
+  </div>
+
+  <div class="banner" role="note">
+    <span aria-hidden="true">&#9432;</span>
+    <span><b>Sample page.</b> These are sample products with sample prices, not live Amazon prices or stock. The buttons open an Amazon search for the product. Live prices need an Amazon Associates (Affiliate) API account.</span>
+  </div>
+
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <label class="sort">Sort
+      <select id="sort">
+        <option value="discount">Biggest discount</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap">Sample deals page built by <a href="https://ahmedalaa-it.github.io/">Ahmed Alaa El-Din</a>. Amazon is a trademark of Amazon.com, Inc. This page is not affiliated with Amazon.</div>
+</footer>
+
+<script>
+(function(){
+  var ICONS = {
+    headphones:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/>',
+    watch:'<circle cx="12" cy="12" r="5.2"/><path d="M12 9.4V12l1.8 1.2"/><path d="M9.2 4.2h5.6M9.2 19.8h5.6"/>',
+    speaker:'<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14.6" r="3"/><circle cx="12" cy="7.6" r="1.1"/>',
+    keyboard:'<rect x="2.5" y="7" width="19" height="10" rx="2.5"/><path d="M6 11h.01M9 11h.01M12 11h.01M15 11h.01M18 11h.01M7.5 14h9"/>',
+    lamp:'<path d="M12 3v3"/><path d="M7 12 9.5 6h5L17 12Z"/><path d="M12 12v6.5"/><path d="M8.5 21h7"/>',
+    mug:'<path d="M5 7h10v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z"/><path d="M15 9h2.2a2.6 2.6 0 0 1 0 5.2H15"/>',
+    cable:'<path d="M7 4v4.5a3 3 0 0 0 6 0V4"/><path d="M10 11.5V15a4.5 4.5 0 0 0 9 0v-2"/><rect x="16.6" y="7.6" width="4.4" height="2.8" rx="1.4"/>',
+    bottle:'<path d="M9.5 3h5v3l1.6 2.2a4 4 0 0 1 .7 2.3V19a2 2 0 0 1-2 2H9.2a2 2 0 0 1-2-2v-8.5a4 4 0 0 1 .7-2.3L9.5 6Z"/><path d="M8.6 12h6.8"/>',
+    dumbbell:'<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>'
+  };
+
+  var DEALS = [
+    {name:'Wireless noise cancelling headphones', cat:'Electronics', was:129, now:69, icon:'headphones', g:['#0f766e','#0ea5a0']},
+    {name:'Smart watch with heart-rate tracking', cat:'Electronics', was:199, now:109, icon:'watch', g:['#7c3aed','#c084fc']},
+    {name:'Portable bluetooth speaker, waterproof', cat:'Electronics', was:79, now:44, icon:'speaker', g:['#1d4ed8','#38bdf8']},
+    {name:'Compact mechanical keyboard', cat:'Computers', was:119, now:74, icon:'keyboard', g:['#0f172a','#475569']},
+    {name:'USB-C braided charging cable, 2 m', cat:'Computers', was:19, now:9, icon:'cable', g:['#4338ca','#818cf8']},
+    {name:'LED desk lamp with USB port', cat:'Home', was:49, now:26, icon:'lamp', g:['#be123c','#fb7185']},
+    {name:'Insulated stainless water bottle', cat:'Home', was:35, now:19, icon:'bottle', g:['#0d9488','#34d399']},
+    {name:'Ceramic coffee mug set of 2', cat:'Home', was:29, now:16, icon:'mug', g:['#b45309','#f59e0b']},
+    {name:'Adjustable dumbbell pair, 20 kg', cat:'Fitness', was:159, now:89, icon:'dumbbell', g:['#0369a1','#22d3ee']}
+  ];
+
+  function svg(icon){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[icon] + '</svg>'; }
+  function usd(n){ return '$' + n.toFixed(2); }
+  function off(d){ return Math.round((1 - d.now / d.was) * 100); }
+  function amazon(d){ return 'https://www.amazon.com/s?k=' + encodeURIComponent(d.name); }
+
+  var cats = ['All'];
+  DEALS.forEach(function(d){ if (cats.indexOf(d.cat) < 0) cats.push(d.cat); });
+
+  var chipsEl = document.getElementById('chips');
+  var gridEl = document.getElementById('grid');
+  var sortEl = document.getElementById('sort');
+  var active = 'All';
+
+  cats.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (c === active ? ' is-on' : '');
+    b.textContent = c;
+    b.setAttribute('aria-pressed', c === active ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      active = c;
+      [].forEach.call(chipsEl.children, function(x){
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+    chipsEl.appendChild(b);
+  });
+
+  function render(){
+    var list = DEALS.filter(function(d){ return active === 'All' || d.cat === active; });
+    var mode = sortEl.value;
+    if (mode === 'discount') list.sort(function(a,b){ return off(b) - off(a); });
+    else if (mode === 'low') list.sort(function(a,b){ return a.now - b.now; });
+    else list.sort(function(a,b){ return b.now - a.now; });
+
+    gridEl.innerHTML = '';
+    list.forEach(function(d){
+      var card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML =
+        '<div class="thumb" style="background:linear-gradient(140deg,' + d.g[0] + ',' + d.g[1] + ')">' +
+          svg(d.icon) +
+          '<span class="off">-' + off(d) + '%</span>' +
+          '<span class="cat">' + d.cat + '</span>' +
+        '</div>' +
+        '<div class="card-in">' +
+          '<h2>' + d.name + '</h2>' +
+          '<div class="prices"><span class="new">' + usd(d.now) + '</span><span class="old">' + usd(d.was) + '</span></div>' +
+          '<span class="save">You save ' + usd(d.was - d.now) + '</span>' +
+          '<a class="buy" href="' + amazon(d) + '" target="_blank" rel="noopener nofollow">View on Amazon</a>' +
+        '</div>';
+      gridEl.appendChild(card);
+    });
+  }
+
+  sortEl.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
